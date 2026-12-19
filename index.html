@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spin &amp; Sing</title>
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/logo.png" alt="Spin &amp; Sing" />
+    <div class="top-actions">
+      <button id="soundBtn" class="chip" title="효과음 켜기/끄기">🔊</button>
+      <button id="listBtn" class="chip">📜 전체 목록 <span id="count">0</span></button>
+      <button id="addBtn" class="chip primary">＋ 노래 등록</button>
+    </div>
+  </header>
+
+  <main class="jukebox">
+    <section class="deck">
+      <div class="platter">
+        <div id="vinyl" class="vinyl">
+          <div class="grooves"></div>
+          <div id="label" class="label"><span id="labelText">SPIN</span></div>
+          <div class="spindle"></div>
+        </div>
+        <div id="arm" class="arm"><div class="arm-head"></div></div>
+      </div>
+      <div id="player" class="player hidden"></div>
+    </section>
+
+    <section class="side">
+      <div class="reel-window">
+        <div id="reel" class="reel"></div>
+        <div class="reel-frame"></div>
+      </div>
+
+      <div class="controls">
+        <button id="drawBtn" class="btn draw">🎲 뽑기</button>
+        <button id="playBtn" class="btn sq" title="재생" disabled>▶</button>
+        <button id="stopBtn" class="btn sq" title="정지" disabled>■</button>
+      </div>
+      <p id="status" class="status">노래를 불러오는 중…</p>
+    </section>
+  </main>
+
+  <!-- 노래 등록 -->
+  <dialog id="addDialog" class="sheet">
+    <form id="addForm" method="dialog">
+      <h2>노래 등록</h2>
+      <label>노래 제목 *<input name="title" maxlength="100" required /></label>
+      <label>가수 *<input name="artist" maxlength="100" required /></label>
+      <label>링크 (YouTube 등, 선택)<input name="url" type="url" placeholder="https://youtu.be/..." /></label>
+      <label>등록자 닉네임 (선택)<input name="by" maxlength="30" /></label>
+      <p id="dupWarn" class="warn hidden"></p>
+      <p class="hint">
+        등록하기를 누르면 GitHub 이슈 작성 창이 열려요. 로그인 후
+        <b>Submit new issue</b>를 누르면 1~2분 안에 자동으로 추가됩니다.
+      </p>
+      <div class="row">
+        <button type="button" class="btn ghost" data-close>취소</button>
+        <button type="submit" class="btn draw">등록하기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 전체 목록 -->
+  <dialog id="listDialog" class="sheet">
+    <h2>등록된 노래</h2>
+    <input id="search" class="search" placeholder="제목 / 가수 검색" />
+    <ul id="songList" class="song-list"></ul>
+    <div class="row"><button class="btn ghost" data-close>닫기</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

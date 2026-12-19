@@ -1,0 +1,26 @@
+[
+  {
+    "id": "seed-1",
+    "title": "Fly Me to the Moon",
+    "artist": "Frank Sinatra",
+    "url": "",
+    "by": "Spin & Sing",
+    "addedAt": "2026-12-19T00:00:00Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "Bohemian Rhapsody",
+    "artist": "Queen",
+    "url": "",
+    "by": "Spin & Sing",
+    "addedAt": "2026-12-19T00:00:00Z"
+  },
+  {
+    "id": "seed-3",
+    "title": "Dancing Queen",
+    "artist": "ABBA",
+    "url": "",
+    "by": "Spin & Sing",
+    "addedAt": "2026-12-19T00:00:00Z"
+  }
+]

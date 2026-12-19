@@ -1,0 +1,28 @@
+name: 🎵 노래 등록
+description: Spin & Sing 뽑기 목록에 노래를 추가합니다 (자동 처리)
+title: "[노래] "
+labels: ["song"]
+body:
+  - type: input
+    id: song_title
+    attributes:
+      label: 노래 제목
+    validations:
+      required: true
+  - type: input
+    id: artist
+    attributes:
+      label: 가수
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 링크
+      description: YouTube 등 (선택)
+      placeholder: https://youtu.be/...
+  - type: input
+    id: by
+    attributes:
+      label: 등록자
+      description: 닉네임 (선택)
