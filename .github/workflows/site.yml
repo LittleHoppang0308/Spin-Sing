@@ -1,0 +1,96 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+  issues:
+    types: [opened]
+  workflow_dispatch:
+
+jobs:
+  add-song:
+    if: >-
+      github.event_name == 'issues' &&
+      (contains(github.event.issue.labels.*.name, 'song') || startsWith(github.event.issue.title, '[노래]'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      status: ${{ steps.add.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 동시에 여러 곡이 들어와도 잃어버리지 않도록: 최신 main 위에서 다시 추가 → push, 실패하면 재시도
+      - id: add
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "spin-sing-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            : > "$RUNNER_TEMP/out"
+            GITHUB_OUTPUT="$RUNNER_TEMP/out" node .github/scripts/add-song.mjs
+            status=$(sed -n '/^status<</{n;p;q}' "$RUNNER_TEMP/out")
+            if [ "$status" != "added" ]; then break; fi
+            label=$(sed -n '/^label<</{n;p;q}' "$RUNNER_TEMP/out")
+            git add data/songs.json
+            git commit -m "Add song: $label (#$ISSUE_NUMBER)"
+            if git push origin HEAD:main; then break; fi
+            if [ "$i" = 5 ]; then echo "push failed"; exit 1; fi
+            sleep $((i * 3))
+          done
+          cat "$RUNNER_TEMP/out" >> "$GITHUB_OUTPUT"
+
+      - name: Reply & close issue
+        if: steps.add.outputs.status != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.add.outputs.status }}
+          MESSAGE: ${{ steps.add.outputs.message }}
+        run: |
+          printf '%s\n' "$MESSAGE" > "$RUNNER_TEMP/msg.md"
+          gh issue comment "$NUM" --body-file "$RUNNER_TEMP/msg.md"
+          if [ "$STATUS" = "added" ]; then
+            gh issue close "$NUM" --reason completed
+          else
+            gh issue close "$NUM" --reason "not planned"
+          fi
+
+  deploy:
+    needs: add-song
+    if: >-
+      always() &&
+      (github.event_name != 'issues' || needs.add-song.outputs.status == 'added')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
