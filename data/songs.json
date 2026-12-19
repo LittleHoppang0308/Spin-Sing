@@ -40,5 +40,14 @@
     "by": "송사리",
     "addedAt": "2026-12-19T08:02:23.437Z",
     "issue": 3
+  },
+  {
+    "id": "issue-4",
+    "title": "여행을 떠나요",
+    "artist": "이승기",
+    "url": "https://youtu.be/Qm6r-L_ue1Q?si=NVdUkJqt03jInp71",
+    "by": "송사리",
+    "addedAt": "2026-12-19T08:41:48.316Z",
+    "issue": 4
   }
 ]
