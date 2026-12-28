@@ -135,15 +135,6 @@
     "issue": 31
   },
   {
-    "id": "issue-33",
-    "title": "집으로 향한다",
-    "artist": "Young k",
-    "url": "",
-    "by": "호빵",
-    "addedAt": "2026-12-25T22:51:44.592Z",
-    "issue": 33
-  },
-  {
     "id": "issue-37",
     "title": "있잖아",
     "artist": "아이유",
@@ -151,14 +142,5 @@
     "by": "지연",
     "addedAt": "2026-12-28T13:02:13.330Z",
     "issue": 37
-  },
-  {
-    "id": "issue-46",
-    "title": "화이트",
-    "artist": "핑클",
-    "url": "https://youtu.be/-u13DgqNCt8?si=9HzbEMvZWdS9BSRG",
-    "by": "지연",
-    "addedAt": "2026-12-28T13:05:35.323Z",
-    "issue": 46
   }
 ]
