@@ -1,23 +1,5 @@
 [
   {
-    "id": "issue-5",
-    "title": "Smile Boy (Rock Ver.)",
-    "artist": "이승기,김연아",
-    "url": "https://youtu.be/pKJyRkwmRCk?si=SkWvaEnv4yE64Mgv",
-    "by": "송사리",
-    "addedAt": "2026-12-19T08:43:32.996Z",
-    "issue": 5
-  },
-  {
-    "id": "issue-9",
-    "title": "퇴사할게여",
-    "artist": "전소연",
-    "url": "https://youtu.be/SEU4gUmXxrk?si=014fwdwc31qDYKP_",
-    "by": "져니",
-    "addedAt": "2026-12-19T18:29:56.235Z",
-    "issue": 9
-  },
-  {
     "id": "issue-12",
     "title": "시작의 아이",
     "artist": "마크튭",
@@ -115,14 +97,5 @@
     "by": "지연",
     "addedAt": "2026-12-28T13:02:13.330Z",
     "issue": 37
-  },
-  {
-    "id": "issue-47",
-    "title": "꿈꾸던어른이되었나요",
-    "artist": "머무르",
-    "url": "",
-    "by": "LittleHoppang0308",
-    "addedAt": "2026-12-28T13:37:28.153Z",
-    "issue": 47
   }
 ]
