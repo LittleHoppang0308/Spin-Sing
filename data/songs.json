@@ -9,15 +9,6 @@
     "issue": 12
   },
   {
-    "id": "issue-17",
-    "title": "소나기",
-    "artist": "한동근",
-    "url": "https://youtu.be/ixx0peVOu-Y?si=lBw8D9J2d1cGhqu6",
-    "by": "도재",
-    "addedAt": "2026-12-20T10:37:49.758Z",
-    "issue": 17
-  },
-  {
     "id": "issue-23",
     "title": "예뻤어",
     "artist": "데이식스",
@@ -25,15 +16,6 @@
     "by": "송사리",
     "addedAt": "2026-12-21T08:56:00.652Z",
     "issue": 23
-  },
-  {
-    "id": "issue-24",
-    "title": "귀요미 송",
-    "artist": "하리",
-    "url": "",
-    "by": "송사리",
-    "addedAt": "2026-12-21T08:58:17.944Z",
-    "issue": 24
   },
   {
     "id": "issue-30",
